@@ -9,6 +9,7 @@
 :root{--ink:#140a0a;--red:#b3261e;--red2:#e0533f;--ecru:#f0e3c6;--gold:#d9a441;--mute:#b9a98a}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ecru);font-family:Lora,Georgia,serif}
+body{touch-action:manipulation}
 .bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 10%,#3a1612,transparent 55%),radial-gradient(ellipse at 90% 100%,#2b0f0d,transparent 55%),var(--ink)}
 .bg::before{content:"";position:absolute;inset:-60px;opacity:.12;animation:drift 40s linear infinite;background:repeating-linear-gradient(45deg,var(--red) 0 2px,transparent 2px 38px),repeating-linear-gradient(-45deg,var(--gold) 0 1px,transparent 1px 38px)}
 @keyframes drift{to{background-position:152px 0,-152px 0}}
@@ -111,17 +112,28 @@ button,.pick{cursor:var(--cp,pointer)}
 @keyframes in{from{opacity:0;transform:translateX(-46px) skewX(-6deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .on .card.r::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(240,227,198,.2) 50%,transparent 60%);transform:translateX(-120%);animation:shine 1.4s calc(var(--i)*.28s + 1s) forwards;pointer-events:none}
 @keyframes shine{to{transform:translateX(120%)}}
-/* controls */
-.nav{position:fixed;bottom:30px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:5}
+/* controls: the page counter, the sound (speaker) button, and the soft hints on the left and right edges */
+.nav{position:fixed;bottom:30px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:5;pointer-events:none}
 button{font:600 clamp(13px,1.5vw,18px) Cinzel,Georgia,serif;color:var(--ecru);background:var(--red);border:2px solid var(--gold);padding:.7em 1.5em;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 button:hover:not(:disabled){background:var(--red2);transform:scale(1.07);box-shadow:0 0 24px rgba(217,164,65,.5)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 button:disabled{opacity:.35;cursor:not-allowed}
 .count{font-family:Cinzel,serif;color:var(--gold);min-width:5em;text-align:center}
-#snd{padding:.7em 1em}
-#start{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4em;background:var(--ink);text-align:center;transition:opacity .8s}
+#snd{position:fixed;left:22px;bottom:30px;z-index:5;width:clamp(44px,4.4vw,54px);aspect-ratio:1;padding:0;display:grid;place-items:center}
+#snd svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#snd .slash{display:none;stroke:var(--gold);stroke-width:2.2}
+#snd,#snd:hover:not(:disabled),#snd.off,#snd.off:hover:not(:disabled){background:none;border:0;box-shadow:none;clip-path:none}
+#snd.off{color:var(--mute)}
+#snd.off .wave{display:none}
+#snd.off .slash{display:block}
+.edge{position:fixed;top:18px;bottom:18px;width:min(16vw,220px);z-index:4;pointer-events:none;opacity:0;transition:opacity .35s;display:flex;align-items:center}
+.edge.l{left:0;justify-content:flex-start;padding-left:16px;background:linear-gradient(90deg,rgba(179,38,30,.3),transparent)}
+.edge.r{right:0;justify-content:flex-end;padding-right:16px;background:linear-gradient(270deg,rgba(179,38,30,.3),transparent)}
+.edge svg{width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(217,164,65,.6))}
+.edge.show{opacity:1}
+#start{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4em;background:var(--ink);text-align:center;transition:opacity .8s;padding:0 6vw}
 #start h1{font-size:clamp(26px,4.4vw,56px);max-width:18ch}
-#start p{color:var(--mute);font-style:italic}
+#start p{color:var(--mute);font-style:italic;max-width:46ch;line-height:1.6}
 @media(max-width:760px){.flow,.cols,.split,.rev,.vs{grid-template-columns:1fr}.rev>:first-child{order:0}.flow .card::before{right:50%;top:auto;bottom:-30px;margin:0;transform:rotate(90deg)}.badge{margin:auto}.row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
@@ -130,9 +142,12 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <div class="bg"></div>
 <div class="band t"></div><div class="band b"></div><div class="progress" id="pg"></div>
 <div class="deck" id="deck"></div>
-<div class="nav"><button id="prev">&#9664; Previous</button><span class="count" id="ct"></span><button id="next">Next &#9654;</button><button id="snd" title="Sound on/off (M)">&#9835; On</button></div>
+<div class="edge l" id="el" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M21 5 9 16l12 11"/></svg></div>
+<div class="edge r" id="er" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 5l12 11-12 11"/></svg></div>
+<div class="nav"><span class="count" id="ct"></span></div>
+<button id="snd" aria-pressed="true" aria-label="Sound on" title="Sound on/off (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.5 8.8a4.6 4.6 0 0 1 0 6.4M19.2 6.2a8.4 8.4 0 0 1 0 11.6"/><path class="slash" d="M4 4l16 16"/></svg></button>
 <div id="lb" role="dialog" aria-label="Picture and details"><div class="box"><div class="ph" id="lbimg"></div><div class="cap"><h3 id="lbt"></h3><p id="lbd"></p><small id="lbs"></small><div class="lbn"><button id="lbp">&#9664; Prev</button><span id="lbk"></span><button id="lbnx">Next &#9654;</button><button id="lbph">Another photo</button><button id="lbx">Close</button></div></div></div></div>
-<div id="start"><div class="diamond"></div><h1>Cultural Appropriation &amp; the Woven Art of Mindanao</h1><p>Best with sound on. Each page has gong, bell and shuttle sounds.</p><button id="go">Begin presentation</button></div>
+<div id="start"><div class="diamond"></div><h1>Cultural Appropriation &amp; the Woven Art of Mindanao</h1><p>Best with sound on. To turn the pages, click the right or left side of the screen, or use the arrow keys.</p><button id="go">Begin presentation</button></div>
 <script>
 // type: layout. k=kicker, t=title, p=paragraph(s), c=[heading,text,highlight?]
 const S=[
@@ -267,18 +282,18 @@ function playPage(){timers.forEach(clearTimeout);timers=[];
  [...sl[cur].querySelectorAll('.r')].forEach((el,n)=>{timers.push(setTimeout(()=>{
   if(el.matches('h1,h2'))sfx(gong);else if(el.matches('.card,.orb,.stat,.row,.item,.badge'))sfx(bell,n);else sfx(tick)},n*280+200))})}
 const sl=[...deck.children];let cur=0;
-const prev=document.getElementById('prev'),next=document.getElementById('next'),snd=document.getElementById('snd');
+const snd=document.getElementById('snd');
 function go(n,dir){
  const old=cur;cur=Math.max(0,Math.min(sl.length-1,n));
  if(cur!==old||dir==='init'){sfx(clack);if(cur<old)sfx(tone,196,.4,'triangle',.1)}
  sl.forEach((s,i)=>s.classList.toggle('on',i===cur));sl[cur].scrollTop=0;
  ct.textContent=(cur+1)+' / '+sl.length;pg.style.width=((cur+1)/sl.length*100)+'%';
- prev.disabled=cur===0;next.disabled=cur===sl.length-1;playPage();
+ playPage();
 }
-prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-snd.onclick=()=>{on=!on;snd.innerHTML='&#9835; '+(on?'On':'Off');if(on)sfx(bell,2)};
+/* the speaker button is the sound switch: on = speaker with sound waves, off = struck through */
+snd.onclick=()=>{on=!on;snd.classList.toggle('off',!on);snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'Sound on':'Sound off');if(on)sfx(bell,2)};
 document.querySelectorAll('button').forEach(b=>b.addEventListener('mouseenter',()=>sfx(tick)));
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);else if(e.key==='m'||e.key==='M')snd.click()});
+addEventListener('keydown',e=>{if(document.getElementById('start'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}else if(e.key==='m'||e.key==='M')snd.click()});
 document.getElementById('go').onclick=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const st=document.getElementById('start');st.style.opacity=0;setTimeout(()=>st.remove(),800);go(0,'init')};
 /* ---- Picture pop-up ---- */
 const lb=document.getElementById('lb'),$=id=>document.getElementById(id);let grp=[],gi=0;
@@ -300,6 +315,20 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{grp=[...b.parentNod
 $('lbx').onclick=shut;lb.onclick=e=>{if(e.target===lb)shut()};$('lbp').onclick=()=>nav(-1);$('lbnx').onclick=()=>nav(1);
 [$('lbp'),$('lbnx'),$('lbx')].forEach(b=>b.addEventListener('mouseenter',()=>sfx(tick)));
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;e.stopImmediatePropagation();if(e.key==='Escape')shut();if(e.key==='ArrowRight')nav(1);if(e.key==='ArrowLeft')nav(-1)},true);
+/* ---- Turning pages by clicking: the left third of the screen goes back, the right third goes forward, the middle does nothing.
+   Buttons, links, the picture pop-up and the start screen are never treated as page turns. A soft glow and arrow on the edge shows where a click will go. ---- */
+const edgeL=$('el'),edgeR=$('er');
+const zoneAt=x=>x<innerWidth/3?-1:x>innerWidth*2/3?1:0;
+const free=t=>!(t.closest&&t.closest('button,a,.pick,#lb,#start'));
+const idle=()=>!!document.getElementById('start')||lb.classList.contains('open');
+const hint=z=>{edgeL.classList.toggle('show',z<0&&cur>0);edgeR.classList.toggle('show',z>0&&cur<sl.length-1)};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;hint(idle()||!free(e.target)?0:zoneAt(e.clientX))});
+document.documentElement.addEventListener('pointerleave',()=>hint(0));
+document.addEventListener('click',e=>{
+ if(idle()||!free(e.target)||String(getSelection()))return;
+ const t=e.target;if(t.scrollHeight>t.clientHeight&&e.offsetX>t.clientWidth)return;   /* a click on a scrollbar is not a page turn */
+ const z=zoneAt(e.clientX);if(z)go(cur+z);
+});
 </script>
 </body>
 </html>

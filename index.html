@@ -170,76 +170,41 @@ const S=[
 {type:'cols',k:'Maguindanao',x:['malong'],t:'Inaul in Everyday and Royal Life',c:[['A source of pride','A testament to the rich cultural heritage of the Maguindanao people.'],['Women & men','Women wear it as a malong or garment for formal and royal events such as weddings. Men wear it as trousers or wrap it around the head as a turban.'],['Many uses','Folded malongs serve as a basket, baby cradle or bag. Also blankets, mats, curtains and pillowcases.',1]]},
 {type:'thanks',t:'Thank You',p:'Maraming salamat for your time and attention.'}
 ];
-/* ---- Picture library: SVG illustrations + descriptions (drawn from the source text) ---- */
-const D='#1b0e0d',K=(a,b,c='#cfd3d6')=>[D,a,b,c];
-const RC=c=>`<rect width="200" height="140" fill="${c[0]}"/>`;
-const PT=(w,h,n,c)=>`<defs><pattern id="p" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${n}</pattern></defs>${RC(c)}<rect width="200" height="140" fill="url(#p)"/>`;
-const M={
-dia:c=>PT(40,40,`<path d="M20 2 38 20 20 38 2 20Z" fill="${c[1]}"/><path d="M20 12 28 20 20 28 12 20Z" fill="${c[2]}"/>`,c),
-zig:c=>PT(40,40,`<path d="M0 30 20 10 40 30" stroke="${c[1]}" stroke-width="7" fill="none"/><path d="M0 40 20 20 40 40" stroke="${c[2]}" stroke-width="4" fill="none"/>`,c),
-cross:c=>PT(34,34,`<path d="M13 4h8v9h9v8h-9v9h-8v-9H4v-8h9z" fill="${c[1]}"/><circle cx="17" cy="17" r="3" fill="${c[2]}"/>`,c),
-curv:c=>PT(40,30,`<path d="M0 15Q10 0 20 15T40 15" stroke="${c[1]}" stroke-width="5" fill="none"/><circle cx="20" cy="26" r="3" fill="${c[2]}"/>`,c),
-taro:c=>PT(40,40,`<path d="M20 36C3 24 6 6 20 12 34 6 37 24 20 36Z" fill="${c[1]}"/><path d="M20 34V16" stroke="${c[2]}" stroke-width="2"/>`,c),
-sq:c=>PT(32,32,`<rect x="3" y="3" width="26" height="26" fill="${c[1]}"/><path d="M16 7 25 16 16 25 7 16Z" fill="${c[2]}"/><rect x="14" y="14" width="4" height="4" fill="${c[0]}"/>`,c),
-geo:c=>PT(40,40,`<path d="M0 40 20 2 40 40Z" fill="${c[1]}"/><path d="M0 0H40L20 36Z" fill="${c[2]}" opacity=".75"/>`,c),
-weave:c=>PT(20,20,`<rect width="10" height="10" fill="${c[1]}"/><rect x="10" y="10" width="10" height="10" fill="${c[1]}"/><rect x="10" width="10" height="10" fill="${c[2]}"/><rect y="10" width="10" height="10" fill="${c[2]}"/>`,c),
-knit:c=>PT(20,16,`<path d="M2 2 10 14 18 2" stroke="${c[1]}" stroke-width="4" fill="none"/>`,c)+`<path d="M20 124 150 24M44 134 174 34" stroke="${c[3]}" stroke-width="6" stroke-linecap="round"/>`,
-hook:c=>PT(24,16,`<ellipse cx="12" cy="8" rx="10" ry="6" fill="none" stroke="${c[1]}" stroke-width="3"/>`,c)+`<path d="M24 128 150 30" stroke="${c[3]}" stroke-width="7" stroke-linecap="round"/><path d="M150 30Q164 18 150 14" stroke="${c[3]}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
-hoop:c=>RC(c)+`<circle cx="100" cy="70" r="58" fill="#f0e3c6" stroke="${c[3]}" stroke-width="9"/>`+[0,60,120,180,240,300].map(a=>`<ellipse cx="100" cy="46" rx="8" ry="18" fill="${a%120?c[2]:c[1]}" transform="rotate(${a} 100 70)"/>`).join('')+`<circle cx="100" cy="70" r="7" fill="${c[3]}"/>`,
-strip:c=>RC(c)+[...Array(10)].map((_,i)=>`<rect x="${i*20}" width="${i%2?8:14}" height="140" fill="${i%3?c[1]:c[2]}"/>`).join(''),
-rain:c=>RC(c)+['#b3261e','#d98a1c','#c8b13a','#2f6b3a','#2a5db0','#6a3d9a'].map((k,i)=>`<path d="M${20+i*10} 130A${80-i*10} ${80-i*10} 0 0 1 ${180-i*10} 130" stroke="${k}" stroke-width="9" fill="none"/>`).join(''),
-snake:c=>RC(c)+[[c[1],18,''],[c[2],5,'stroke-dasharray="3 12"']].map(([k,w,x])=>`<path d="M-10 90C20 40 50 140 80 80S140 30 170 80 205 100 212 70" stroke="${k}" stroke-width="${w}" ${x} fill="none" stroke-linecap="round"/>`).join(''),
-croc:c=>RC(c)+`<path d="M12 78C40 50 100 58 140 66L186 58 192 68 150 82 186 94 180 102 138 92C100 104 44 106 12 92L2 98 6 84Z" fill="${c[1]}"/><path d="M50 96 40 120M96 98 90 122M60 66 48 44M100 62 96 40" stroke="${c[1]}" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="70" r="3" fill="${c[0]}"/><path d="M30 76Q60 66 90 74" stroke="${c[2]}" stroke-width="3" fill="none" stroke-dasharray="4 5"/>`,
-man:c=>RC(c)+[40,100,160].map(x=>`<g transform="translate(${x} 0)" fill="${c[1]}" stroke="${c[1]}" stroke-width="7" stroke-linecap="round"><circle cy="34" r="12"/><path d="M-14 52H14L8 92H-8Z"/><path d="M-14 56-30 84M14 56 30 84M-5 94-10 126M5 94 10 126" fill="none"/></g>`).join(''),
-abaca:c=>RC(c)+`<path d="M100 132V44" stroke="${c[3]}" stroke-width="12"/><path d="M100 60C60 40 34 56 24 84 56 70 80 72 100 80ZM100 60C140 40 166 56 176 84 144 70 120 72 100 80Z" fill="${c[1]}"/><path d="M100 90C70 76 50 88 44 110 70 100 86 100 100 108ZM100 90C130 76 150 88 156 110 130 100 114 100 100 108Z" fill="${c[2]}"/>`,
-knife:c=>RC(c)+`<path d="M26 112 128 54 140 72 40 124Z" fill="${c[3]}"/><path d="M130 52 172 28" stroke="${c[1]}" stroke-width="14" stroke-linecap="round"/>`,
-comb:c=>RC(c)+[...Array(10)].map((_,i)=>`<rect x="${22+i*17}" y="36" width="8" height="70" rx="3" fill="${c[1]}"/>`).join('')+`<rect x="14" y="100" width="172" height="18" rx="5" fill="${c[2]}"/>`,
-bar:c=>RC(c)+[...Array(16)].map((_,i)=>`<path d="M${16+i*11} 10V130" stroke="${c[1]}" stroke-width="3"/>`).join('')+`<rect x="8" y="62" width="184" height="16" rx="8" fill="${c[2]}"/>`,
-loom:c=>RC(c)+`<rect x="20" y="12" width="160" height="9" rx="4" fill="${c[2]}"/><rect x="20" y="112" width="160" height="9" rx="4" fill="${c[2]}"/>`+[...Array(15)].map((_,i)=>`<path d="M${28+i*10.5} 21V112" stroke="${c[1]}" stroke-width="3"/>`).join('')+`<path d="M20 122Q100 160 180 122" stroke="${c[3]}" stroke-width="5" fill="none"/>`,
-shell:c=>RC(c)+`<path d="M168 20 150 68" stroke="${c[3]}" stroke-width="8" stroke-linecap="round"/><ellipse cx="96" cy="84" rx="68" ry="42" fill="${c[1]}"/><path d="M34 84Q96 70 158 84Q96 98 34 84Z" fill="${c[0]}"/><path d="M44 84H148" stroke="${c[1]}" stroke-width="7" stroke-dasharray="2 5"/>`,
-house:c=>RC(c)+`<path d="M8 66 38 26H162L192 66Z" fill="${c[1]}"/><rect x="22" y="66" width="156" height="52" fill="${c[2]}"/><rect x="88" y="82" width="24" height="36" fill="${c[0]}"/>`+[22,60,140,170].map(x=>`<rect x="${x}" y="66" width="6" height="58" fill="${c[3]}"/>`).join(''),
-leaf:c=>RC(c)+`<path d="M100 124C38 104 38 32 100 10 162 32 162 104 100 124Z" fill="${c[1]}"/><path d="M100 124V22M100 50 70 40M100 70 66 58M100 90 70 80M100 50 130 40M100 70 134 58M100 90 130 80" stroke="${c[2]}" stroke-width="2.5" fill="none"/>`,
-bark:c=>RC(c)+[-14,0,16].map((r,i)=>`<g transform="rotate(${r} 100 70)"><rect x="30" y="${28+i*34}" width="140" height="24" rx="12" fill="${c[1]}"/><path d="M48 ${40+i*34}H152" stroke="${c[2]}" stroke-width="2" stroke-dasharray="6 5"/></g>`).join(''),
-kris:c=>RC(c)+`<path d="M24 124C60 104 36 82 78 66S112 34 150 30" stroke="${c[1]}" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="146" y="14" width="30" height="16" rx="5" fill="${c[2]}" transform="rotate(-8 160 22)"/>`,
-malong:c=>RC(c)+`<clipPath id="cp"><path d="M62 16H138L164 126H36Z"/></clipPath><path d="M62 16H138L164 126H36Z" fill="${c[1]}"/><g clip-path="url(#cp)">`+[34,64,94].map(y=>`<rect y="${y}" width="200" height="12" fill="${c[2]}"/>`).join('')+`</g>`,
-ikat:c=>`<defs><filter id="bl"><feGaussianBlur stdDeviation="1.8"/></filter></defs><g filter="url(#bl)">${M.dia(c)}</g>`
-};
-const DG=K('#b3261e','#d9a441'),DS='A traditional Dagmay design, one of the patterns inspired by Mandaya folklore and beliefs. Each design carries a story and is believed to be revealed through dreams.';
+/* ---- Item names + fun facts (the old drawn SVG illustrations were never shown and have been removed) ---- */
 const I={
-weaving:['Weaving','weave',K('#b3261e','#f0e3c6'),'The word “textile” comes from the Latin texere, meaning “to weave.”'],
-knitting:['Knitting','knit',K('#d9a441','#f0e3c6'),'Some of the oldest known knitted items are cotton socks from Egypt, made about 1,000 years ago.'],
-crochet:['Crochet','hook',K('#b3261e','#d9a441'),'Crochet works with only one live loop at a time, so a slipped stitch is far less likely to unravel the whole piece than in knitting.'],
-embroidery:['Embroidery','hoop',K('#b3261e','#2f6b3a','#d9a441'),'The hoop keeps the fabric drum-tight, so stitches stay flat instead of puckering.'],
-abaca:['Abaca (kedungon)','abaca',K('#2f6b3a','#7da84a','#9c8a5a'),'Abaca fiber is so strong and saltwater-resistant that it was long used for ship ropes, and the Philippines is one of its top producers.'],
-suk:['Suk t’bong','knife',K('#8a5a2b','#f0e3c6'),'The finest T’nalak has joins you can’t see. This little blade is why it looks like one unbroken thread.'],
-gono:['Gono smoi','comb',K('#d9a441','#8a5a2b'),'Weavers keep the fibers long and unbroken on purpose, because that is what gives the finished cloth its silky feel.'],
-teladay:['Teladay','bar',K('#f0e3c6','#8a5a2b'),'Nothing gets knotted until this plain wooden bar is in place, so the whole design starts with it.'],
-knalum:['K’nalum leaves (Hitem, black dye)','leaf',K('#2f6b3a','#f0e3c6'),'Black is the slowest color: about three weeks in the dye, compared with under a week for red.'],
-loko:['Loko bark and roots (Hulo, red dye)','bark',K('#b3261e','#d9a441'),'Red is the speedy color. The fibers need only 5 days to a week in the dye pot.'],
-legogong:['Legogong (backstrap loom)','loom',K('#f0e3c6','#8a5a2b','#b3261e'),'Because the loom is strapped to the weaver’s back, she tightens the threads just by leaning backward.'],
-longhouse:['T’boli longhouse','house',K('#8a5a2b','#d9a441','#f0e3c6'),'Weavers prefer the cool longhouse because heat can make abaca snap, and the shell used to polish the cloth hangs from its ceiling.'],
-saki:['Saki (cowrie shell)','shell',K('#f0e3c6','#d9a441','#9c6b3a'),'Cowrie shells were once used as money in many parts of the world, but here one polishes cloth until it shines.'],
-binaybayan:['Binaybayan','dia',DG,'Many Dagmay designs are more than a hundred years old, and each one carries a story.'],
-atire:['Atire (man)','man',DG,'Dagmay clothes the living as skirts and blankets, and it also wraps the dead, so the figures on it travel with a person through a whole life.'],
-patella:['Patella','curv',DG,'For the Mandaya, dreaming is part of healing as well as weaving, and designs are said to arrive in dreams.'],
-buaya:['Buaya (crocodile)','croc',K('#2f6b3a','#d9a441'),'The Philippine crocodile is found only in the Philippines and is one of the rarest crocodiles in the world.'],
-bilaan:['Bilaan','zig',DG,'Its name sounds just like the B’laan people of southern Mindanao, another Lumad group with its own rich weaving traditions.'],
-ataw:['Ataw','cross',DG,'Dagmay colors come from mud, roots and other organic materials, so the earth itself dyes the cloth.'],
-kallungan:['Kallungan','strip',K('#b3261e','#f0e3c6'),'Its stripes honor something humble: the poles that the finished cloth is rolled on.'],
-pissyabit:['Pis Syabit','sq',K('#b3261e','#f0e3c6'),'Master weaver Darhata Sawabi received the GAMABA Award in 2004 for her pis syabit and was named a National Living Treasure.'],
-kris:['Kris','kris',K('#cfd3d6','#8a5a2b'),'The same cloth can be a headdress, a shoulder cloth or a decoration on a blade, and each use says something about the wearer’s rank.'],
-seput:['Seputangan','geo',K('#d9a441','#b3261e'),'The silk threads are inserted by hand, which is why no two seputangan are exactly alike.'],
-palipattang:['Palipattang','rain',K('#d9a441','#b3261e'),'The rainbow shows up in Maguindanao weaving too, where the design is called Hinatadtu.'],
-bunga:['Bunga-sama','snake',K('#2f6b3a','#d9a441'),'Reticulated pythons in this part of the world are among the longest snakes on Earth.'],
-riyal:['Riyal','dia',K('#d9a441','#b3261e'),'It is so rare that today it is treasured as a family heirloom rather than something you can simply order.'],
-umpak:['Umpak','curv',K('#d9a441','#f0e3c6'),'Weavers consider it one of the hardest Inaul designs, which is why so few are made.'],
-hinatadtu:['Hinatadtu','rain',K('#d9a441','#b3261e'),'The Yakan have a rainbow design as well (Palipattang), so two Mindanao peoples looked up at the same sky.'],
-panigabi:['Panigabi','taro',K('#2f6b3a','#d9a441'),'Taro is a staple root crop across the Philippines, so this design turns an everyday food plant into cloth.'],
-makabimban:['Makabimban','strip',K('#d98a1c','#f0e3c6'),'With more than 20 Inaul designs to choose from, stripes are among the easiest to spot from across a room.'],
-binaludan:['Binaludan','ikat',K('#b3261e','#d9a441'),'“Ikat” comes from a Malay word meaning “to tie,” and it is the same resist-dye idea used for T’nalak.'],
-malong:['Malong','malong',K('#2f6b3a','#d9a441'),'In a single day, one malong can be a skirt, a turban, a cradle and a bag.']
+weaving:['Weaving','The word “textile” comes from the Latin texere, meaning “to weave.”'],
+knitting:['Knitting','Some of the oldest known knitted items are cotton socks from Egypt, made about 1,000 years ago.'],
+crochet:['Crochet','Crochet works with only one live loop at a time, so a slipped stitch is far less likely to unravel the whole piece than in knitting.'],
+embroidery:['Embroidery','The hoop keeps the fabric drum-tight, so stitches stay flat instead of puckering.'],
+abaca:['Abaca (kedungon)','Abaca fiber is so strong and saltwater-resistant that it was long used for ship ropes, and the Philippines is one of its top producers.'],
+suk:['Suk t’bong','The finest T’nalak has joins you can’t see. This little blade is why it looks like one unbroken thread.'],
+gono:['Gono smoi','Weavers keep the fibers long and unbroken on purpose, because that is what gives the finished cloth its silky feel.'],
+teladay:['Teladay','Nothing gets knotted until this plain wooden bar is in place, so the whole design starts with it.'],
+knalum:['K’nalum leaves (Hitem, black dye)','Black is the slowest color: about three weeks in the dye, compared with under a week for red.'],
+loko:['Loko bark and roots (Hulo, red dye)','Red is the speedy color. The fibers need only 5 days to a week in the dye pot.'],
+legogong:['Legogong (backstrap loom)','Because the loom is strapped to the weaver’s back, she tightens the threads just by leaning backward.'],
+longhouse:['T’boli longhouse','Weavers prefer the cool longhouse because heat can make abaca snap, and the shell used to polish the cloth hangs from its ceiling.'],
+saki:['Saki (cowrie shell)','Cowrie shells were once used as money in many parts of the world, but here one polishes cloth until it shines.'],
+binaybayan:['Binaybayan','Many Dagmay designs are more than a hundred years old, and each one carries a story.'],
+atire:['Atire (man)','Dagmay clothes the living as skirts and blankets, and it also wraps the dead, so the figures on it travel with a person through a whole life.'],
+patella:['Patella','For the Mandaya, dreaming is part of healing as well as weaving, and designs are said to arrive in dreams.'],
+buaya:['Buaya (crocodile)','The Philippine crocodile is found only in the Philippines and is one of the rarest crocodiles in the world.'],
+bilaan:['Bilaan','Its name sounds just like the B’laan people of southern Mindanao, another Lumad group with its own rich weaving traditions.'],
+ataw:['Ataw','Dagmay colors come from mud, roots and other organic materials, so the earth itself dyes the cloth.'],
+kallungan:['Kallungan','Its stripes honor something humble: the poles that the finished cloth is rolled on.'],
+pissyabit:['Pis Syabit','Master weaver Darhata Sawabi received the GAMABA Award in 2004 for her pis syabit and was named a National Living Treasure.'],
+kris:['Kris','The same cloth can be a headdress, a shoulder cloth or a decoration on a blade, and each use says something about the wearer’s rank.'],
+seput:['Seputangan','The silk threads are inserted by hand, which is why no two seputangan are exactly alike.'],
+palipattang:['Palipattang','The rainbow shows up in Maguindanao weaving too, where the design is called Hinatadtu.'],
+bunga:['Bunga-sama','Reticulated pythons in this part of the world are among the longest snakes on Earth.'],
+riyal:['Riyal','It is so rare that today it is treasured as a family heirloom rather than something you can simply order.'],
+umpak:['Umpak','Weavers consider it one of the hardest Inaul designs, which is why so few are made.'],
+hinatadtu:['Hinatadtu','The Yakan have a rainbow design as well (Palipattang), so two Mindanao peoples looked up at the same sky.'],
+panigabi:['Panigabi','Taro is a staple root crop across the Philippines, so this design turns an everyday food plant into cloth.'],
+makabimban:['Makabimban','With more than 20 Inaul designs to choose from, stripes are among the easiest to spot from across a room.'],
+binaludan:['Binaludan','“Ikat” comes from a Malay word meaning “to tie,” and it is the same resist-dye idea used for T’nalak.'],
+malong:['Malong','In a single day, one malong can be a skirt, a turban, a cradle and a bag.']
 };
-const art=k=>`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice">${M[I[k][1]](I[k][2])}</svg>`;
 /* themed cursor: ikat diamond, and a hand on clickable things */
 const CU=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`,XN='xmlns="http://www.w3.org/2000/svg"',RS=document.documentElement.style;
 RS.setProperty('--cd',`${CU(`<svg ${XN} width="28" height="28" viewBox="0 0 28 28"><path d="M14 1 27 14 14 27 1 14Z" fill="#b3261e" stroke="#d9a441" stroke-width="2"/><path d="M14 8 20 14 14 20 8 14Z" fill="#f0e3c6"/><circle cx="14" cy="14" r="2" fill="#140a0a"/></svg>`)} 14 14, default`);
@@ -297,18 +262,76 @@ addEventListener('keydown',e=>{if(document.getElementById('start'))return;if(e.k
 document.getElementById('go').onclick=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const st=document.getElementById('start');st.style.opacity=0;setTimeout(()=>st.remove(),800);go(0,'init')};
 /* ---- Picture pop-up ---- */
 const lb=document.getElementById('lb'),$=id=>document.getElementById(id);let grp=[],gi=0;
-/* ---- Real photos from Wikimedia Commons (looked up live, with author + license) ---- */
+/* ---- Real photos from Wikimedia Commons: exact match first, honest fallback, never the same photo twice ---- */
 const strip=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.trim()};
-const PC={};const rel=(spec,t)=>{const w=spec.toLowerCase().replace(/[|]/g,' ').split(/\s+/).filter(x=>x.length>3);t=t.toLowerCase();return w.filter(x=>t.includes(x)).length};
-function photos(spec,n=6){return PC[spec]||(PC[spec]=Promise.all(spec.split('|').map(q=>fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit='+n+'&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=900&iiextmetadatafilter=Artist%7CLicenseShortName').then(r=>r.json()).then(j=>Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index)).catch(()=>[]))).then(a=>{const seen={};return a.flat().filter(p=>p.imageinfo&&!seen[p.title]&&(seen[p.title]=1)).map(p=>{const i=p.imageinfo[0],m=i.extmetadata||{};return{src:i.thumburl||i.url,page:i.descriptionurl,t:p.title.replace(/^File:/,'').replace(/\.\w+$/,''),by:strip((m.Artist||{}).value)||'Unknown author',lic:strip((m.LicenseShortName||{}).value)||'see source page'}}).sort((x,y)=>rel(spec,y.t)-rel(spec,x.t))}))}
-const DGQ='Dagmay Mandaya cloth|Mandaya weaving',INQ='Inaul Maguindanao|Maguindanao malong|Maguindanao weaving';
-const Q={weaving:'weaving loom warp weft|handloom weaving',knitting:'knitting needles wool|knitting',crochet:'crochet hook yarn|crochet',embroidery:'embroidery hoop|hand embroidery',abaca:'abaca plant Musa textilis|abaca fiber',suk:'Tnalak weaver|Tboli weaver',gono:'abaca fibers drying|Tnalak abaca fiber',teladay:'Tnalak weaving|Tboli backstrap loom',knalum:'natural dye plant leaves|natural dyeing',loko:'natural dye bark roots|natural dyeing',legogong:'Tboli backstrap loom|Tnalak weaving',longhouse:'Tboli house Lake Sebu|Tboli longhouse',saki:'cowrie shell|Cypraea',binaybayan:DGQ,patella:DGQ,bilaan:DGQ,ataw:DGQ,kallungan:DGQ,atire:'Mandaya dagmay human figure|Mandaya textile',buaya:'Mandaya dagmay crocodile|Mandaya textile',pissyabit:'pis syabit|Tausug headcloth',kris:'Tausug kris|kris dagger Philippines',seput:'Yakan textile|Yakan weaving',palipattang:'Yakan weaving|Yakan textile',bunga:'Yakan cloth|Yakan weaving',riyal:INQ,umpak:INQ,hinatadtu:INQ,panigabi:INQ,makabimban:INQ,binaludan:INQ,malong:'malong Philippines|malong'};
+const PC={},USED={};   /* USED[item]=title of the photo that item is showing */
+const API='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=900&iiextmetadatafilter=Artist%7CLicenseShortName%7CImageDescription%7CCategories&gsrsearch=';
+const BAD=/\b(logo|flag|icon|stamp|banknote|coin)\b/i;
+const link=(el,t,h)=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.textContent=t;a.style.color='var(--gold)';el.appendChild(a)};
+/* one cached search per query set; each file keeps title + description + categories so we can check it really is the right thing */
+function pool(qs){return PC[qs]||(PC[qs]=Promise.all(qs.split('|').map(q=>fetch(API+encodeURIComponent(q+' filetype:bitmap')).then(r=>r.json()).then(j=>Object.values((j.query||{}).pages||{})).catch(()=>null))).then(a=>{
+ if(a.every(x=>x===null))return null;
+ const seen={};
+ return a.flat().filter(p=>p&&p.imageinfo&&!BAD.test(p.title)&&!seen[p.title]&&(seen[p.title]=1)).map(p=>{const i=p.imageinfo[0],m=i.extmetadata||{},v=k=>strip((m[k]||{}).value);
+  return{src:i.thumburl||i.url,page:i.descriptionurl,t:p.title.replace(/^File:/,'').replace(/\.\w+$/,''),by:v('Artist')||'Unknown author',lic:v('LicenseShortName')||'see source page',text:(p.title+' '+v('ImageDescription')+' '+v('Categories')).toLowerCase()}})}))}
+/* Q[item] = [search queries, regexes the file MUST all match (exact), regexes for a related photo (optional), note for related photos] */
+const tn=/t.?nalak|t.?boli|sebu/,dg=/dagmay|mandaya/,ing=/inaul|maguindanao|maguindanaon/,dye=/natural dye|dyeing|dyed|t.?nalak/;
+const DGQ='Dagmay|Mandaya dagmay|Mandaya weaving|Mandaya textile|Mandaya cloth',INQ='Inaul|Inaul Maguindanao|Maguindanao malong|Maguindanao weaving|Maguindanao textile';
+const TQ='T\'nalak|T\'nalak weaving|T\'boli weaver|T\'boli abaca';
+const Q={
+weaving:['weaving loom warp weft|handloom weaving|weaver at loom',[/weav|loom/]],
+knitting:['hand knitting needles yarn|knitting wool|knitting',[/knit/]],
+crochet:['crochet hook yarn|crocheting|crochet',[/croch/]],
+embroidery:['embroidery hoop|hand embroidery|embroidering',[/embroider/]],
+abaca:['abaca plant Musa textilis|abaca fiber|manila hemp',[/abac|musa textilis|manila hemp/]],
+suk:[TQ,[/\bsuk\b|blade|knife/,tn],[tn],'a T’boli T’nalak weaver at work'],
+gono:[TQ+'|T\'nalak gono smoi',[/gono|comb/,tn],[tn],'T’boli T’nalak abaca fibers'],
+teladay:[TQ,[/teladay/],[tn],'T’boli T’nalak weaving'],
+knalum:['K\'nalum dye|T\'nalak dyeing|natural dye leaves|natural dyeing',[/k.?nalum/],[dye],'natural plant dyeing'],
+loko:['Loko dye T\'nalak|T\'nalak red dye|natural dye bark roots|natural dyeing',[/\bloko\b/],[dye],'natural plant dyeing'],
+legogong:['T\'boli backstrap loom|T\'nalak weaving|T\'boli weaver loom',[/legogong|backstrap|back-strap/,tn],[tn],'T’boli T’nalak weaving'],
+longhouse:['T\'boli house Lake Sebu|T\'boli longhouse|Lake Sebu house',[/house|longhouse/,tn],[tn],'T’boli life at Lake Sebu'],
+saki:['cowrie shell|Monetaria moneta|Cypraea',[/cowr|cypraea|monetaria/]],
+binaybayan:[DGQ,[/binaybayan/,dg],[dg],'Mandaya dagmay'],
+atire:[DGQ,[/atire/,dg],[dg],'Mandaya dagmay'],
+patella:[DGQ,[/patella/,dg],[dg],'Mandaya dagmay'],
+buaya:[DGQ+'|Mandaya crocodile dagmay',[/crocodile|buaya/,dg],[dg],'Mandaya dagmay'],
+bilaan:[DGQ,[/bilaan|b.laan/,dg],[dg],'Mandaya dagmay'],
+ataw:[DGQ,[/\bataw\b/,dg],[dg],'Mandaya dagmay'],
+kallungan:[DGQ,[/kallungan/,dg],[dg],'Mandaya dagmay'],
+pissyabit:['pis syabit|pis siyabit|Tausug headcloth|Tausug textile',[/syabit|siyabit/],[/tausug|sulu/],'Tausug textile'],
+kris:['Tausug kris|Moro kris|kris Philippines|kris sword Mindanao',[/\bkris\b|keris/,/philippin|tausug|moro|sulu|mindanao|maguindanao|maranao/]],
+seput:['Seputangan|Yakan seputangan|Yakan textile|Yakan weaving',[/seputangan/],[/yakan/],'Yakan weaving'],
+palipattang:['Palipattang|Yakan palipattang|Yakan textile|Yakan weaving',[/palipattang/],[/yakan/],'Yakan weaving'],
+bunga:['Bunga-sama Yakan|Yakan textile|Yakan weaving',[/bunga.?sama/],[/yakan/],'Yakan weaving'],
+riyal:[INQ+'|Riyal inaul',[/\briyal\b/,ing],[ing],'Maguindanao inaul'],
+umpak:[INQ+'|Umpak inaul',[/umpak/,ing],[ing],'Maguindanao inaul'],
+hinatadtu:[INQ+'|Hinatadtu inaul',[/hinatadtu/,ing],[ing],'Maguindanao inaul'],
+panigabi:[INQ+'|Panigabi inaul',[/panigabi/,ing],[ing],'Maguindanao inaul'],
+makabimban:[INQ+'|Makabimban inaul',[/makabimban/,ing],[ing],'Maguindanao inaul'],
+binaludan:[INQ+'|Binaludan inaul',[/binaludan/,ing],[ing],'Maguindanao inaul'],
+malong:['Maguindanao malong|malong Philippines|malong',[/malong/,/maguindanao|maguindanaon/],[/malong/],'a malong (it may come from another Mindanao group)']
+};
+const rel=(spec,t)=>spec.toLowerCase().split(/[|\s]+/).filter(x=>x.length>3&&!/^(inaul|dagmay|weaving|textile)$/.test(x)).filter(x=>t.includes(x)).length;
+/* exact matches first, then related ones; anything another item is already showing is left out, so nothing repeats */
+function pick(k,L){const[qs,ex,gr=[],note='']=Q[k],others=new Set(Object.keys(USED).filter(o=>o!==k).map(o=>USED[o])),
+ ok=(p,a)=>a.length&&a.every(r=>r.test(p.text)),free=L.filter(p=>!others.has(p.t)),by=(a,b)=>rel(qs,b.text)-rel(qs,a.text);
+ return{note,list:free.filter(p=>ok(p,ex)).sort(by).map(p=>({...p,exact:1})).concat(free.filter(p=>!ok(p,ex)&&ok(p,gr)).sort(by))}}
 let pi=0,tok=0;
-function show(){const k=grp[gi],it=I[k],my=++tok;pi=0;$('lbimg').innerHTML='<div class="nophoto">Loading photo...</div>';$('lbt').textContent=it[0];$('lbd').textContent='Fun fact: '+it[3];$('lbs').textContent='Loading photo...';$('lbs').dataset.q=Q[k].split('|')[0];$('lbph').style.display='none';$('lbk').textContent=(gi+1)+' of '+grp.length;$('lbp').disabled=gi===0;$('lbnx').disabled=gi===grp.length-1;
- photos(Q[k]).then(L=>{if(my!==tok)return;if(!L.length){const s=$('lbs');s.textContent='No photo could be loaded (check your internet connection). ';const a=document.createElement('a');a.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(Q[k].split('|')[0]);a.target='_blank';a.rel='noopener';a.textContent='Search real photos online';a.style.color='var(--gold)';s.appendChild(a);$('lbimg').innerHTML='<div class="nophoto">No photo found</div>';return}paint(L)})}
-function paint(L){const p=L[pi],s=$('lbs'),im=new Image();im.alt=p.t;im.onerror=()=>{s.textContent='That photo could not load. Press Another photo.'};im.onload=()=>{[...$('lbimg').querySelectorAll('img')].forEach(x=>x!==im&&x.remove())};im.src=p.src;$('lbimg').appendChild(im);
- s.textContent='';
- const b=$('lbph');b.style.display=L.length>1?'':'none';b.onclick=()=>{pi=(pi+1)%L.length;sfx(clack);paint(L)}}
+function show(){const k=grp[gi],it=I[k],my=++tok,S=$('lbs');pi=0;
+ $('lbimg').innerHTML='<div class="nophoto">Loading photo...</div>';$('lbt').textContent=it[0];$('lbd').textContent='Fun fact: '+it[1];S.textContent='Loading photo...';$('lbph').style.display='none';$('lbk').textContent=(gi+1)+' of '+grp.length;$('lbp').disabled=gi===0;$('lbnx').disabled=gi===grp.length-1;
+ pool(Q[k][0]).then(L=>{if(my!==tok)return;
+  if(!L){S.textContent='Could not reach Wikimedia Commons (check your internet connection).';$('lbimg').innerHTML='<div class="nophoto">Offline</div>';return}
+  const{list,note}=pick(k,L);
+  if(!list.length){delete USED[k];S.textContent='No verified photo of this exact item was found on Wikimedia Commons, so none is shown rather than a wrong one. ';link(S,'Search Commons','https://commons.wikimedia.org/w/index.php?ns6=1&search='+encodeURIComponent(Q[k][0].split('|')[0]));$('lbimg').innerHTML='<div class="nophoto">No verified photo</div>';return}
+  paint(k,list,note)})}
+function paint(k,L,note){const p=L[pi],s=$('lbs'),im=new Image();USED[k]=p.t;im.alt=p.t;
+ im.onerror=()=>{s.textContent='That photo could not load. Press Another photo.'};
+ im.onload=()=>[...$('lbimg').querySelectorAll('img')].forEach(x=>x!==im&&x.remove());
+ im.src=p.src;$('lbimg').appendChild(im);
+ s.textContent=(p.exact?'Exact match. ':'Representative photo only; no photo of this exact item was found on Commons ('+note+'). ')+'“'+p.t+'” by '+p.by+' · '+p.lic+' · ';link(s,'source',p.page);
+ const b=$('lbph');b.style.display=L.length>1?'':'none';
+ b.onclick=()=>{const o=Object.keys(USED).filter(x=>x!==k).map(x=>USED[x]);let n=pi;do{n=(n+1)%L.length}while(o.includes(L[n].t)&&n!==pi);pi=n;sfx(clack);paint(k,L,note)}}
 const shut=()=>{lb.classList.remove('open');sfx(tick)};
 const nav=d=>{gi=Math.max(0,Math.min(grp.length-1,gi+d));show();sfx(clack);sfx(bell,gi+3)};
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{grp=[...b.parentNode.querySelectorAll('.pick')].map(x=>x.dataset.k);gi=grp.indexOf(b.dataset.k);show();lb.classList.add('open');sfx(bell,gi+2)});
